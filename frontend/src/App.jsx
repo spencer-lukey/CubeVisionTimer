@@ -3,34 +3,22 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Timer from './components/TimerWidget.jsx' 
 
+// Constants for solve penalties
+const PENALTY_PLUS_TWO = 1;
+const PENALTY_DNF = -1;
+
+// NOTE: Backend requires solves to have an end_idx, keep track of end index of ao5,12,100
+//  -->  Indices for best solves will be saved and will request one, 5, 12, 100, all solves
 function App() {
   const [count, setCount] = useState(0)
+  const [bestTimeIndex, setBestTimeIndex] = useState(null);
+  const [bestAo5Index, setBestAo5Index] = useState(null);
+  const [bestAo12Index, setBestAo12Index] = useState(null);
+  const [bestAo100Index, setBestAo100Index] = useState(null);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-    </>
-  )
+  return <Timer/>;
 }
 
 export default App
