@@ -7,13 +7,13 @@ from fastapi import FastAPI, APIRouter, HTTPException, UploadFile
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/solves")
-solves = [{"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03},
-          {"scramble": "U R U", "time": 8.03}]
+solves = [{"scramble": "U R U", "time": 8.03, "penalty": 0},
+          {"scramble": "U R U", "time": 8.03, "penalty": 1},
+          {"scramble": "U R U", "time": 8.03, "penalty": 0},
+          {"scramble": "U R U", "time": 8.03, "penalty": 0},
+          {"scramble": "U R U", "time": 8.03, "penalty": 0},
+          {"scramble": "U R U", "time": 8.03, "penalty": -1},
+          {"scramble": "U R U", "time": 8.03, "penalty": 0}]
 
 
 # Create templatea for solves to get added to db
